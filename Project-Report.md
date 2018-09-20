@@ -1,4 +1,4 @@
-# SDMini wiki! Following is the report for the project
+# SDMini Project Report
 
 ## Hardware Details
 Serial Number and CPU Info: 
