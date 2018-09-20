@@ -1,9 +1,9 @@
 # SDMini wiki! Following is the report for the project
 
 ## Hardware Details
-Serial Number = `0x0000000024CB3DFD`
-CPU Info: 
+Serial Number and CPU Info: 
 ```
+Serial Number = `0x0000000024CB3DFD`
 Architecture:          armv6l
 Byte Order:            Little Endian
 CPU(s):                1
