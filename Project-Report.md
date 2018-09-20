@@ -22,3 +22,13 @@ Flags:                 half thumb fastmult vfp edsp java tls
 ## Planning and Process
 
 We started by considering what software we could use that would give us acceptable results while being lightweight enough to be run on the raspberry pi zero's modest compute capability.
+
+Initially we considered implementing a lightweight CNN ourselves and training it since it would be relatively quick for us considering our machine learning background. Once we looked into the hardware support for the pi zero however, we quickly realized that we could not natively build and run TensorFlow on the pi zero as it is not officially supported.
+
+This lead us in the direction of using OpenCV on the pi since it has a easy to use wrapper for python that can integrate really well with the python library for the camera as well. Upon further consideration, we even found pre-trained mobilenet version 2 network on the tensorflow git repository. This simple object detection deep neural network was meant for low power mobile devices like the pi zero, so it fit our use case perfectly.
+
+## Implementation
+
+We began by just testing the object detection capabilities of the model on a single static image saved on disk before integrating the camera or streaming in video. This allowed us to learn the API for opencv and picamera python libraries.
+
+Once we had basic object detection running on the pi, we began implementing the supporting code for reading images from the camera and feeding it into the detection model.
