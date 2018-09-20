@@ -33,6 +33,16 @@ We began by just testing the object detection capabilities of the model on a sin
 
 Once we had basic object detection running on the pi, we began implementing the supporting code for reading images from the camera and feeding it into the detection model.
 
-## Obstacles Along The Way
+## Building and Running The Code
+There is not build process for the code, all one needs to do to run the code is have python installed and added to path on the system, clone the repository and then run the main.py file.
 
-We struggled the most with trying to take the pre-trained weights for mobilenet version 2 and feeding them to OpenCV along with the graph topology file for it to run inference. The main challange was the fact that the pre-trained network only supplied us with a binary encoded protobuf file of the weights, but OpenCV only accepted a plaintext UTF-8 encoding of the protocol buffer. For resolving this issue, we had to go through the OpenCV codebase and find a python script means specifically for this purpose. Another obstacle in this path was that we could not do this on the pi zero as directly either, since its meager CPU power was not enough to build OpenCV from source in any reasonable amount of time. We therefore had to build OpenCV on another computer, and then convert the protocol butter from binary to text using the script. 
+## Output of Final Code and performance
+The final code write the data onto the standard output stream in the CSV format so that it can be piped into a file and then later analysed offline. Each frame processed is output as a single line on the stdout stream and has the following format:
+`{DateTime of detection}, {Number of Cars Detected} \n`
+
+If we plot this CSV data with date and time as the independent variable and number of cars as the dependent variable, we get the desired frequency of cars over time. This can be used to estimate traffic over time for example as one of the possible explanation.
+
+Overall the object detector works reasonably accurately considering the hardware it runs on. We get an average of one frame processed every 5 seconds. Considering this is from a highly optimized 
+
+## Obstacles Along The Way
+We struggled the most with trying to take the pre-trained weights for mobilenet version 2 and feeding them to OpenCV along with the graph topology file for it to run inference. The main challenge was the fact that the pre-trained network only supplied us with a binary encoded protobuf file of the weights, but OpenCV only accepted a plaintext UTF-8 encoding of the protocol buffer. For resolving this issue, we had to go through the OpenCV codebase and find a python script means specifically for this purpose. Another obstacle in this path was that we could not do this on the pi zero as directly either, since its meager CPU power was not enough to build OpenCV from source in any reasonable amount of time. We therefore had to build OpenCV on another computer, and then convert the protocol butter from binary to text using the script. 
