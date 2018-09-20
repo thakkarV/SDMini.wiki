@@ -3,7 +3,7 @@
 ## Hardware Details
 Serial Number and CPU Info: 
 ```
-Serial Number = `0x0000000024CB3DFD`
+Serial Number = 0x0000000024CB3DFD
 Architecture:          armv6l
 Byte Order:            Little Endian
 CPU(s):                1
