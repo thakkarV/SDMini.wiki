@@ -52,5 +52,7 @@ We struggled the most with trying to take the pre-trained weights for mobilenet 
 
 ## Project Contributions
 Both teammates had equal contributions to the project. The specific division of tasks was as follows:
+
 Karanraj - Pi setup (OS, ssh, opencv), optimizing code, test/debug
+
 Vijay - Tensorflow inference graph, codebase structuring, test/debug
