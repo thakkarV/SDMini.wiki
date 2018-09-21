@@ -49,3 +49,8 @@ Overall the object detector works reasonably accurately considering the hardware
 
 ## Obstacles Along The Way
 We struggled the most with trying to take the pre-trained weights for mobilenet version 2 and feeding them to OpenCV along with the graph topology file for it to run inference. The main challenge was the fact that the pre-trained network only supplied us with a binary encoded protobuf file of the weights, but OpenCV only accepted a plaintext UTF-8 encoding of the protocol buffer. For resolving this issue, we had to go through the OpenCV codebase and find a python script means specifically for this purpose. Another obstacle in this path was that we could not do this on the pi zero as directly either, since its meager CPU power was not enough to build OpenCV from source in any reasonable amount of time. We therefore had to build OpenCV on another computer, and then convert the protocol butter from binary to text using the script. 
+
+## Project Contributions
+Both teammates had equal contributions to the project. The specific division of tasks was as follows:
+Karanraj - Pi setup (OS, ssh, opencv), optimizing code, test/debug
+Vijay - Tensorflow inference graph, codebase structuring, test/debug
